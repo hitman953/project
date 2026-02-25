@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}لوحة التحكم{% endblock %}
+
+{% block content %}
+
+<h3 class="mb-4">📜 سجل العمليات</h3>
+
+<table class="table table-dark table-striped text-center">
+    <thead>
+        <tr>
+            <th>المستخدم</th>
+            <th>IP</th>
+            <th>نوع IP</th>
+            <th>العملية</th>
+            <th>الوقت</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for log in logs %}
+        <tr>
+            <td>{{ log[1] }}</td>
+            <td>{{ log[2] }}</td>
+            <td>{{ log[3] }}</td>
+            <td>{{ log[4] }}</td>
+            <td>{{ log[5] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

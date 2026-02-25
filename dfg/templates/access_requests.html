@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}طلبات الدخول{% endblock %}
+
+{% block content %}
+
+<h3 class="mb-4 text-warning">⏳ طلبات الدخول الخارجية</h3>
+
+<table class="table table-dark text-center">
+    <thead>
+        <tr>
+            <th>المستخدم</th>
+            <th>IP</th>
+            <th>الوقت</th>
+            <th>الإجراءات</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for req in requests %}
+        <tr>
+            <td>{{ req[1] }}</td>
+            <td>{{ req[2] }}</td>
+            <td>{{ req[4] }}</td>
+            <td>
+                <a href="/approve/{{ req[0] }}" class="btn btn-success btn-sm">موافقة</a>
+                <a href="/ban/{{ req[0] }}" class="btn btn-danger btn-sm">حظر</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

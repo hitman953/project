@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}إعدادات الشبكة{% endblock %}
+
+{% block content %}
+
+<h3 class="mb-4">🌐 تعديل الشبكة الداخلية</h3>
+
+<form method="POST">
+    <div class="mb-3">
+        <label>الشبكة الداخلية (CIDR)</label>
+        <input type="text" name="network" class="form-control" value="{{ network }}" required>
+    </div>
+    <button class="btn btn-info">حفظ التعديل</button>
+</form>
+
+{% endblock %}
